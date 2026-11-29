@@ -39,8 +39,10 @@ import com.thenoobtheorist.hamon.viewmodel.HamonViewModel
 import java.io.File
 
 fun main() {
-    // Enable macOS dark appearance for native window title bar
-    System.setProperty("apple.awt.application.appearance", "NSAppearanceNameDarkAqua")
+    val isMac = System.getProperty("os.name").orEmpty().lowercase().contains("mac")
+    if (isMac) {
+        System.setProperty("apple.awt.application.appearance", "NSAppearanceNameDarkAqua")
+    }
 
     application {
         val windowState = rememberWindowState(width = 1080.dp, height = 740.dp)
@@ -59,25 +61,25 @@ fun main() {
                 Menu("File", mnemonic = 'F') {
                     Item(
                         "Refresh Now",
-                        shortcut = KeyShortcut(Key.R, meta = true),
+                        shortcut = KeyShortcut(Key.R, meta = isMac, ctrl = !isMac),
                         onClick = { viewModel.refreshNow() },
                     )
                     Item(
                         "Settings / Ripple Config",
-                        shortcut = KeyShortcut(Key.Comma, meta = true),
+                        shortcut = KeyShortcut(Key.Comma, meta = isMac, ctrl = !isMac),
                         onClick = { requestedTab = HamonTab.SETTINGS },
                     )
                     Separator()
                     Item(
                         "Quit Hamon",
-                        shortcut = KeyShortcut(Key.Q, meta = true),
+                        shortcut = KeyShortcut(Key.Q, meta = isMac, ctrl = !isMac),
                         onClick = ::exitApplication,
                     )
                 }
                 Menu("View", mnemonic = 'V') {
                     Item(
                         "Pulse Dashboard",
-                        shortcut = KeyShortcut(Key.One, meta = true),
+                        shortcut = KeyShortcut(Key.One, meta = isMac, ctrl = !isMac),
                         onClick = { requestedTab = HamonTab.PULSE },
                     )
                     Separator()
