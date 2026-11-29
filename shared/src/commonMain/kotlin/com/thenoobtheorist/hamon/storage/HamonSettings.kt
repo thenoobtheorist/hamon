@@ -19,6 +19,7 @@
 package com.thenoobtheorist.hamon.storage
 
 import com.russhwolf.settings.Settings
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 class HamonSettings(
