@@ -149,13 +149,14 @@ jobs:
       - name: Prepare release assets
         run: |
           mkdir -p dist
-          cp release-artifacts/hamon-android-debug-apk/*.apk dist/
-          cp release-artifacts/hamon-macos-desktop/*.dmg dist/
-          cp release-artifacts/hamon-windows-desktop/*.msi dist/
-          cp release-artifacts/hamon-linux-desktop/*.deb dist/
-          cp release-artifacts/hamon-macos-desktop/*.jar dist/hamon-macos.jar
-          cp release-artifacts/hamon-windows-desktop/*.jar dist/hamon-windows.jar
-          cp release-artifacts/hamon-linux-desktop/*.jar dist/hamon-linux.jar
+          find release-artifacts/hamon-android-debug-apk -name "*.apk" -exec cp {} dist/ \;
+          find release-artifacts/hamon-macos-desktop -name "*.dmg" -exec cp {} dist/ \;
+          find release-artifacts/hamon-windows-desktop -name "*.msi" -exec cp {} dist/ \;
+          find release-artifacts/hamon-linux-desktop -name "*.deb" -exec cp {} dist/ \;
+          find release-artifacts/hamon-macos-desktop -name "*.jar" -exec cp {} dist/hamon-macos.jar \;
+          find release-artifacts/hamon-windows-desktop -name "*.jar" -exec cp {} dist/hamon-windows.jar \;
+          find release-artifacts/hamon-linux-desktop -name "*.jar" -exec cp {} dist/hamon-linux.jar \;
+          ls -la dist
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
