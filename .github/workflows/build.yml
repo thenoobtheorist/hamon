@@ -3,6 +3,7 @@ name: Build Hamon
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
@@ -131,3 +132,33 @@ jobs:
           path: |
             desktopApp/build/compose/binaries/main/deb/*.deb
             desktopApp/build/compose/jars/*.jar
+
+  release:
+    name: Publish GitHub Release
+    needs: [build-android, build-macos-desktop, build-windows-desktop, build-linux-desktop]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+
+      - name: Prepare release assets
+        run: |
+          mkdir -p dist
+          cp release-artifacts/hamon-android-debug-apk/*.apk dist/
+          cp release-artifacts/hamon-macos-desktop/*.dmg dist/
+          cp release-artifacts/hamon-windows-desktop/*.msi dist/
+          cp release-artifacts/hamon-linux-desktop/*.deb dist/
+          cp release-artifacts/hamon-macos-desktop/*.jar dist/hamon-macos.jar
+          cp release-artifacts/hamon-windows-desktop/*.jar dist/hamon-windows.jar
+          cp release-artifacts/hamon-linux-desktop/*.jar dist/hamon-linux.jar
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/*
