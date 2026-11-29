@@ -245,16 +245,12 @@ private fun parseIsoEpochSeconds(iso: String): Long? {
     // Parses YYYY-MM-DDTHH:MM:SSZ without java.time dependency in commonMain
     val regex = Regex("""^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})""")
     val match = regex.find(iso) ?: return null
-    val (y, m, d, h, min, s) = match.destructured.let {
-        listOf(
-            it.component1().toLong(),
-            it.component2().toLong(),
-            it.component3().toLong(),
-            it.component4().toLong(),
-            it.component5().toLong(),
-            it.component6().toLong(),
-        )
-    }
+    val y = match.groupValues[1].toLong()
+    val m = match.groupValues[2].toLong()
+    val d = match.groupValues[3].toLong()
+    val h = match.groupValues[4].toLong()
+    val min = match.groupValues[5].toLong()
+    val s = match.groupValues[6].toLong()
     val days = daysSinceEpoch(y, m, d)
     return days * 86400L + h * 3600L + min * 60L + s
 }
