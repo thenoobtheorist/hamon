@@ -32,7 +32,7 @@ kotlin {
             implementation(compose.components.resources)
             implementation(compose.materialIconsExtended)
 
-            implementation(libs.lifecycle.viewmodel.compose)
+            api(libs.lifecycle.viewmodel.compose)
             implementation(libs.lifecycle.runtime.compose)
 
             implementation(libs.ktor.client.core)
