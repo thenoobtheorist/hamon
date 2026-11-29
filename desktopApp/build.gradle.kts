@@ -36,6 +36,7 @@ compose.desktop {
             vendor = "thenoobtheorist"
 
             val icnsFile = project.file("src/jvmMain/resources/icon.icns")
+            val icoFile = project.file("src/jvmMain/resources/icon.ico")
             val rootPng = rootProject.file("icon.png")
 
             macOS {
@@ -43,10 +44,15 @@ compose.desktop {
                 iconFile.set(if (icnsFile.exists() && icnsFile.length() > 0L) icnsFile else rootPng)
             }
             windows {
-                iconFile.set(rootPng)
+                iconFile.set(if (icoFile.exists() && icoFile.length() > 0L) icoFile else rootPng)
+                menuGroup = "Hamon"
+                shortcut = true
+                perUserInstall = true
             }
             linux {
+                packageName = "hamon"
                 iconFile.set(rootPng)
+                shortcut = true
             }
         }
     }

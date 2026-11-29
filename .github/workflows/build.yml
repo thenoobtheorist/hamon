@@ -73,3 +73,61 @@ jobs:
           path: |
             desktopApp/build/compose/binaries/main/dmg/*.dmg
             desktopApp/build/compose/jars/*.jar
+
+  build-windows-desktop:
+    name: Windows Desktop (x64 MSI & Uber JAR)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.13
+
+      - name: Package Windows MSI and Uber JAR
+        run: gradle :desktopApp:packageMsi :desktopApp:packageUberJarForCurrentOS --no-daemon
+
+      - name: Upload Windows MSI & JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: hamon-windows-desktop
+          path: |
+            desktopApp/build/compose/binaries/main/msi/*.msi
+            desktopApp/build/compose/jars/*.jar
+
+  build-linux-desktop:
+    name: Linux Desktop (x64 DEB & Uber JAR)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.13
+
+      - name: Package Linux DEB and Uber JAR
+        run: gradle :desktopApp:packageDeb :desktopApp:packageUberJarForCurrentOS --no-daemon
+
+      - name: Upload Linux DEB & JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: hamon-linux-desktop
+          path: |
+            desktopApp/build/compose/binaries/main/deb/*.deb
+            desktopApp/build/compose/jars/*.jar
